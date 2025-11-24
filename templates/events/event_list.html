@@ -1,0 +1,15 @@
+{% extends "base_member.html" %}
+
+{% block content %}
+<h1>📅 Upcoming Events</h1>
+
+{% for ev in events %}
+  <div style="border:1px solid #ddd; border-radius:10px; padding:15px; margin-bottom:20px; background:#fff; box-shadow:0 2px 6px rgba(0,0,0,0.1);">
+    <h2 style="margin:0 0 10px;">{{ ev.title }}</h2>
+    <p style="margin:0; color:#555;"><strong>📆 Date:</strong> {{ ev.date }}</p>
+    <p style="margin:5px 0 0;">{{ ev.description }}</p>
+  </div>
+{% empty %}
+  <p>No upcoming events.</p>
+{% endfor %}
+{% endblock %}

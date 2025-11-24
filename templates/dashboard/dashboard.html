@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1 class="mb-4">🏋️ Gym Dashboard</h1>
+
+    <div class="row">
+        <!-- Overview -->
+        <div class="col-md-4">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-dark text-white">Overview</div>
+                <div class="card-body">
+                    <p><strong>Total Members:</strong> {{ total_members }}</p>
+                    <p><strong>Active Subscriptions:</strong> {{ active_subscriptions }}</p>
+                    <p><strong>Total Revenue (All Time):</strong> ${{ total_revenue }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- This Month -->
+        <div class="col-md-4">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-primary text-white">This Month</div>
+                <div class="card-body">
+                    <p><strong>New Members:</strong> {{ new_members }}</p>
+                    <p><strong>Revenue:</strong> ${{ monthly_revenue }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Alerts -->
+        <div class="col-md-4">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-danger text-white">Alerts</div>
+                <div class="card-body">
+                    <p><strong>Expired Subscriptions:</strong> {{ expired_subs }}</p>
+                    <p><strong>Upcoming Renewals (Next 7 Days):</strong> {{ upcoming_renewals }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-end mt-3">
+        <a href="{% url 'member_logout' %}" class="btn btn-outline-danger">Logout</a>
+    </div>
+</div>
+{% endblock %}

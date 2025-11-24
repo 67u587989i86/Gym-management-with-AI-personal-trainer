@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  {% load static %}
+  <meta charset="UTF-8">
+  <title>Gym Member Dashboard</title>
+  <style>
+    @font-face {
+      font-family: 'Kensmark-03-Bold';
+      src: url("{% static 'fonts/Kensmark-03-Bold.ttf' %}") format('truetype'),
+           url("{% static 'fonts/Kensmark-03-Bold.otf' %}") format('opentype');
+      font-weight: bold;
+      font-style: normal;
+    }
+
+    body {
+      font-family: 'Kensmark-03-Bold', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f8f9fa;
+    }
+
+    nav {
+      background: #222;
+      padding: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav .links a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 8px 12px;
+      border-radius: 5px;
+      transition: background 0.3s, color 0.3s;
+      margin-right: 15px;
+    }
+
+    nav .links a:hover {
+      background: #444;
+      color: #00c4b4;
+    }
+
+    nav .links a.active {
+      background: #00c4b4;
+      color: #fff;
+    }
+
+    nav .logout a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 8px 12px;
+      border-radius: 5px;
+      background: #ff4d4d;
+    }
+
+    nav .logout a:hover {
+      background: #ff1a1a;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 20px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav>
+    <div class="links">
+      <a href="{% url 'workout_list' %}" class="{% if request.resolver_match.url_name == 'workout_list' %}active{% endif %}">🏋️ Workouts</a>
+      <a href="{% url 'supplement_list' %}" class="{% if request.resolver_match.url_name == 'supplement_list' %}active{% endif %}">💊 Supplements</a>
+      <a href="{% url 'event_list' %}" class="{% if request.resolver_match.url_name == 'event_list' %}active{% endif %}">📅 Events</a>
+      {% if not subscription %}
+      <a href="{% url 'plan_list' %}" class="{% if request.resolver_match.url_name == 'plan_list' %}active{% endif %}">
+        💰 Subscriptions      {% endif %}
+    </div>
+    <div class="logout">
+      <a href="{% url 'member_logout' %}">Logout</a>
+    </div>
+  </nav>
+
+  <!-- Page Content -->
+  <div class="container">
+    {% block content %}{% endblock %}
+  </div>
+</body>
+</html>

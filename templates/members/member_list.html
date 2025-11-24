@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Members</h2>
+<ul>
+  {% for member in members %}
+    <li>{{ member.first_name }} {{ member.last_name }} - {{ member.email }}</li>
+  {% empty %}
+    <li>No members found</li>
+  {% endfor %}
+</ul>
+{% endblock %}

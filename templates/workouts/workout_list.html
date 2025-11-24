@@ -1,0 +1,25 @@
+{% extends "base_member.html" %}
+
+{% block content %}
+<h1>🏋️ Workout Plans</h1>
+
+{% for plan in plans %}
+  <div style="border:1px solid #ddd; border-radius:10px; padding:15px; margin-bottom:20px; background:#fff; box-shadow: 0 2px 6px rgba(0,0,0,0.1);">
+    <h2>{{ plan.title }}</h2>
+    <p>{{ plan.description }}</p>
+
+    <ul style="list-style:none; padding:0;">
+      {% for ex in plan.exercises.all %}
+        <li style="margin:8px 0;">
+          <label style="display:flex; align-items:center;">
+            <input type="checkbox" style="margin-right:10px;">
+            <span>{{ ex.name }} — {{ ex.sets }} sets × {{ ex.reps }} reps</span>
+          </label>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+{% empty %}
+  <p>No workout plans available.</p>
+{% endfor %}
+{% endblock %}

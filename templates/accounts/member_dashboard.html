@@ -1,0 +1,18 @@
+{% extends "base_member.html" %}
+
+{% block content %}
+<h1>Welcome, {{ member.first_name }}!</h1>
+
+{% if subscription %}
+    <div style="padding:15px; background:#e9f7ef; border-radius:8px; border:1px solid #b2dfdb; margin-top:20px;">
+        <p><strong>Subscription Plan:</strong> {{ subscription.plan.name }}</p>
+        <p><strong>Ends on:</strong> {{ subscription.end_date }}</p>
+        <p><strong>Days left:</strong> {{ days_left }}</p>
+    </div>
+{% else %}
+    <div style="padding:15px; background:#fff3e0; border-radius:8px; border:1px solid #ffe0b2; margin-top:20px;">
+        <p>You have no active subscription.</p>
+        <a href="{% url 'plan_list' %}" style="color:#00c4b4;font-weight:bold;">Click here to buy subscription</a>
+    </div>
+{% endif %}
+{% endblock %}

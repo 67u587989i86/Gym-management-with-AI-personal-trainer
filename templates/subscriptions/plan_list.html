@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4">💳 Membership Plans</h2>
+
+    <div class="row">
+        {% for plan in plans %}
+            <div class="col-md-4">
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ plan.name }}</h5>
+                        <p class="card-text">{{ plan.description }}</p>
+                        <p><strong>Duration:</strong> {{ plan.duration_months }} months</p>
+                        {% if plan.discount_percentage > 0 %}
+                            <p>
+                                <strong>Price:</strong> 
+                                <span class="text-decoration-line-through">${{ plan.price }}</span>
+                                <span class="text-success fw-bold">${{ plan.final_price }}</span>
+                            </p>
+                            <p class="badge bg-info text-dark">{{ plan.discount_type|title }} - {{ plan.discount_percentage }}% Off</p>
+                        {% else %}
+                            <p><strong>Price:</strong> ${{ plan.price }}</p>
+                        {% endif %}
+                        <a href="#" class="btn btn-primary">Subscribe</a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <p>No membership plans available.</p>
+        {% endfor %}
+    </div>
+</div>
+
+
+{% endblock %}

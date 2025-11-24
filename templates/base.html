@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Gym Management</title>
+    <!-- Add Bootstrap CSS for color & layout -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>/* Floating round button */
+#chatbot-btn {
+  position: fixed;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 60px;
+  height: 60px;
+  background: #ff5722;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 28px;
+  cursor: pointer;
+  z-index: 1000;
+  box-shadow: 0px 4px 8px rgba(0,0,0,0.3);
+}
+
+/* Chat Card */
+#chatbot-card {
+  position: fixed;
+  right: 20px;
+  bottom: 80px;
+  width: 320px;
+  height: 400px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0px 4px 12px rgba(0,0,0,0.3);
+  display: none;
+  flex-direction: column;
+  z-index: 1001;
+}
+
+#chat-header {
+  background: #ff5722;
+  color: white;
+  padding: 10px;
+  border-radius: 12px 12px 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#chat-messages {
+  flex: 1;
+  padding: 10px;
+  overflow-y: auto;
+  font-size: 14px;
+}
+
+#chat-input {
+  display: flex;
+  padding: 10px;
+}
+
+#chat-input input {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+#chat-input button {
+  margin-left: 8px;
+  background: #ff5722;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+</style>
+
+</head>
+<body class="bg-light">
+    
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">Gym Management</a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="/dashboard/">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/members/">Members</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/subscriptions/">Subscriptions</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/payments/">Payments</a></li>
+                </ul>
+                {% if user.is_authenticated %}
+                    <span class="navbar-text me-2">Hi, {{ user.username }}</span>
+                    <a class="btn btn-outline-light" href="/accounts/logout/">Logout</a>
+                {% else %}
+                    <a class="btn btn-outline-light" href="/accounts/login/">Login</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <!-- Floating Chatbot Button -->
+<div id="chatbot-btn">
+  🏋️
+</div>
+
+<!-- Chat Card -->
+<div id="chatbot-card">
+  <div id="chat-header">🤖Your Personal Trainer <span id="close-btn">✖</span></div>
+  <div id="chat-messages"></div>
+  <div id="chat-input">
+    <input type="text" id="user-msg" placeholder="Type a message...">
+    <button id="send-btn">Send</button>
+  </div>
+</div>
+
+
+    <div class="container">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <script>
+document.getElementById("chatbot-btn").addEventListener("click", function() {
+    document.getElementById("chatbot-card").style.display = "flex";
+    this.style.display = "none";
+});
+
+document.getElementById("close-btn").addEventListener("click", function() {
+    document.getElementById("chatbot-card").style.display = "none";
+    document.getElementById("chatbot-btn").style.display = "flex";
+});
+
+document.getElementById("send-btn").addEventListener("click", sendMessage);
+
+document.getElementById("user-msg").addEventListener("keypress", function(e) {
+    if (e.key === "Enter") sendMessage();
+});
+
+function sendMessage() {
+    let userInput = document.getElementById("user-msg").value;
+    if (!userInput.trim()) return;
+
+    let chatBox = document.getElementById("chat-messages");
+    chatBox.innerHTML += `<div><b>You:</b> ${userInput}</div>`;
+    document.getElementById("user-msg").value = "";
+
+    fetch("/chatbot/", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({message: userInput})
+    })
+    .then(res => res.json())
+    .then(data => {
+        chatBox.innerHTML += `<div><b>Bot:</b> ${data.reply}</div>`;
+        chatBox.scrollTop = chatBox.scrollHeight;
+    })
+    .catch(err => {
+        chatBox.innerHTML += `<div><b>Bot:</b> ⚠️ Error</div>`;
+    });
+}
+</script>
+
+</body>
+</html>

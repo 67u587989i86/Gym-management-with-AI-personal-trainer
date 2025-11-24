@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payments</title>
+</head>
+<body>
+    <h1>All Payments</h1>
+    <ul>
+        {% for payment in payments %}
+            <li>
+                {{ payment.member }} - ${{ payment.amount }} 
+                ({{ payment.method }}) on {{ payment.payment_date|date:"Y-m-d" }}
+                <a href="{% url 'payment_detail' payment.pk %}">Details</a>
+            </li>
+        {% empty %}
+            <li>No payments recorded.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

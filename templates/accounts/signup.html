@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Member Signup</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f8f9fa; display: flex; justify-content: center; align-items: center; height: 100vh; }
+        .signup-box { background: #fff; padding: 30px; border-radius: 10px; box-shadow: 0 3px 8px rgba(0,0,0,0.1); width: 350px; }
+        input { width: 100%; padding: 10px; margin: 10px 0; border-radius: 5px; border: 1px solid #ccc; }
+        button { width: 100%; padding: 10px; background: #00c4b4; border: none; color: #fff; font-weight: bold; border-radius: 5px; cursor: pointer; }
+        .error { color: red; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+<div class="signup-box">
+    <h2>Member Signup</h2>
+    {% if error %}<div class="error">{{ error }}</div>{% endif %}
+    <form method="post">
+        {% csrf_token %}
+        <input type="text" name="first_name" placeholder="First Name" required>
+        <input type="text" name="last_name" placeholder="Last Name" required>
+        <input type="email" name="email" placeholder="Your Gmail" required>
+        <button type="submit">Signup</button>
+    </form>
+    <p>Already a member? <a href="{% url 'member_login' %}">Login here</a></p>
+</div>
+</body>
+</html>

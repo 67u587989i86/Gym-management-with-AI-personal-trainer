@@ -1,0 +1,18 @@
+{% extends "base_member.html" %}
+
+{% block content %}
+<h1>💊 Supplements Store</h1>
+
+{% if supplements %}
+    <ul>
+    {% for s in supplements %}
+        <li>
+            <strong>{{ s.name }}</strong> - ${{ s.price }} <br>
+            {{ s.description }}
+        </li>
+    {% endfor %}
+    </ul>
+{% else %}
+    <p>No supplements available right now.</p>
+{% endif %}
+{% endblock %}
